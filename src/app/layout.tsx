@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import './globals.css'
 
 export const metadata = { title: 'AI 私人老师' }
+export const viewport = { width: 'device-width', initialScale: 1 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
