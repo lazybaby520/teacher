@@ -23,8 +23,9 @@ export type TextCheckOptions = {
 
 // 编号式标签：规则 6、规则①、陷阱 2、类型 A……（D3）
 // 教材自带的编号（"第 12 讲""考点 9"）不在这里拦。
+// "情况一个一个试"里的"一个"、"规则（P21）"里的页码不算编号。
 const NUMBERED_LABEL =
-  /(规则|陷阱|类型|情况|法则|口诀|题型)\s*[（(]?\s*(?:[0-9０-９]+|[①-⑳]|[一二三四五六七八九十]+|[A-ZＡ-Ｚ](?![A-Za-z]))/g
+  /(规则|陷阱|类型|情况|法则|口诀|题型)\s*[（(]?\s*(?:[0-9０-９]+|[①-⑳]|[一二三四五六七八九十]+(?![个种次遍条步下些])|[A-ZＡ-Ｚ](?![A-Za-z0-9０-９]))/g
 
 export function checkText(text: string, opts: TextCheckOptions): Issue[] {
   const issues: Issue[] = []

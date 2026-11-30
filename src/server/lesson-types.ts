@@ -26,7 +26,7 @@ export type UiMessage = { id: string } & (
       answers?: Record<string, string>
     }
   | { kind: 'result_table'; rows: ResultRow[]; footer: string }
-  | { kind: 'reteach'; text: string; wrongStep?: number }
+  | { kind: 'reteach'; text: string; wrongStep?: number; warning?: string }
   | { kind: 'confirm'; answered?: boolean; understood?: boolean }
   | { kind: 'student'; text: string }
   | { kind: 'interjection_answer'; text: string }
@@ -75,6 +75,8 @@ export type StoredMistake = MistakeInput & {
   correctAnswer: string
   wrongStep?: number
   cause: string
+  /** 最近一次答错的题（错后练习、复查又错时更新），重讲针对它 */
+  latestWrong?: { question: string; studentAnswer: string; correctAnswer: string }
 }
 
 export type StudentState = {

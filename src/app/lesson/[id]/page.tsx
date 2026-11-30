@@ -141,7 +141,7 @@ function Message({ m, active, onInput }: { m: UiMessage; active: boolean; onInpu
           <div className="label">
             讲解 · 小概念 {m.index + 1}/{m.total}
           </div>
-          {m.text}
+          <Rich text={m.text} />
           {m.warning && <div className="label" style={{ color: 'var(--warn)' }}>⚠️ {m.warning}</div>}
         </div>
       )
@@ -180,7 +180,8 @@ function Message({ m, active, onInput }: { m: UiMessage; active: boolean; onInpu
       return (
         <div className="msg reteach">
           <div className="label">重讲{m.wrongStep ? ` · 错在第 ${m.wrongStep} 步` : ''}</div>
-          {m.text}
+          <Rich text={m.text} />
+          {m.warning && <div className="label" style={{ color: 'var(--warn)' }}>⚠️ {m.warning}</div>}
         </div>
       )
     case 'confirm':
@@ -204,7 +205,7 @@ function Message({ m, active, onInput }: { m: UiMessage; active: boolean; onInpu
       return (
         <div className="msg">
           <div className="label">回答你的问题</div>
-          {m.text}
+          <Rich text={m.text} />
         </div>
       )
     case 'summary':
@@ -319,5 +320,17 @@ function Card({
         </button>
       )}
     </div>
+  )
+}
+
+/** 只处理模型常用的 **加粗**，其他原样显示 */
+function Rich({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*\n]+\*\*)/g)
+  return (
+    <>
+      {parts.map((p, i) =>
+        p.startsWith('**') && p.endsWith('**') && p.length > 4 ? <strong key={i}>{p.slice(2, -2)}</strong> : p,
+      )}
+    </>
   )
 }

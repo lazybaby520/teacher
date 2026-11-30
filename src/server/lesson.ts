@@ -34,6 +34,7 @@ import {
 import { db, save } from './store'
 
 const EXPLANATION_MAX_CHARS = 400
+const RETEACH_MAX_CHARS = 600
 
 // ---------- 数据 ----------
 
@@ -449,7 +450,15 @@ async function submitAnswers(session: LessonSession, answers: Record<string, str
   const items = graded.map((g) => {
     const correct = g.grade.status === 'correct'
     let mistakeId: string | undefined
-    if (!correct) mistakeId = round.forMistakeId ?? createMistake(session, g.q, g.raw).id
+    if (!correct) {
+      if (round.forMistakeId) {
+        const m = db().student.mistakes[round.forMistakeId]
+        if (m) m.latestWrong = describeAttempt(g.q, g.raw)
+        mistakeId = round.forMistakeId
+      } else {
+        mistakeId = createMistake(session, g.q, g.raw).id
+      }
+    }
     return { questionId: g.q.id, correct, mistakeId }
   })
   session.lastGraded = graded.map((g) => ({
@@ -465,6 +474,19 @@ async function submitAnswers(session: LessonSession, answers: Record<string, str
   session.pendingRound = undefined
   void student
   await dispatch(session, { type: 'round_graded', items })
+}
+
+function describeAttempt(q: Question, raw: string) {
+  const options = (q.options ?? []).map((o) => `${o.key}. ${o.text}`).join('  ')
+  const answerText = q.options?.find((o) => o.key === q.answer)?.text ?? q.answer
+  const chosen = gradeChoice(q, raw)
+  const chosenKey = chosen.status === 'unclear' ? raw : chosen.chosen
+  const chosenText = q.options?.find((o) => o.key === chosenKey)?.text ?? chosenKey
+  return {
+    question: `${q.stem}  ${options}`,
+    studentAnswer: `${chosenKey}（${chosenText}）`,
+    correctAnswer: `${q.answer}（${answerText}）`,
+  }
 }
 
 function createMistake(session: LessonSession, q: Question, raw: string): StoredMistake {
@@ -519,19 +541,31 @@ async function reteach(session: LessonSession, mistakeId: string, changeApproach
   const m = student.mistakes[mistakeId]
   if (!m) throw new Error(`找不到错题 ${mistakeId}`)
   const kpId = knowledgePoints.some((k) => k.id === m.knowledgePointId) ? m.knowledgePointId : session.knowledgePointId
-  const ask = [
-    `错题：${m.question}`,
-    `学生答案：${m.studentAnswer}`,
-    `正确答案：${m.correctAnswer}`,
+  const target = m.latestWrong ?? { question: m.question, studentAnswer: m.studentAnswer, correctAnswer: m.correctAnswer }
+  const base = [
+    `学生这次答错的题：${target.question}`,
+    `学生答案：${target.studentAnswer}`,
+    `正确答案：${target.correctAnswer}`,
+    m.latestWrong ? `（这是错题 ${m.code} 的同类题。原错题：${m.question}；当时的错因：${m.cause}）` : '',
     changeApproach ? '要求换讲法：之前的讲法学生没有掌握。' : '',
     '输出格式：{"wrongStep":1,"cause":"一句话错因","causeType":"step_skipped|wrong_object|confused_rules|concept|calc|misleading_stem|other","text":"给学生看的重讲内容，最后一句是：这里懂了吗？"}',
   ]
     .filter(Boolean)
     .join('\n')
-  const result = await callLlm(session, 'reteach', kpId, ask, ReteachSchema)
-  const data = result.data!
   const subject = getSubject(session.subjectId)
-  const issues = checkText(data.text, { terms: subject.terms.map((t) => t.term), bannedLabels: subject.bannedLabels })
+  const opts = { terms: subject.terms.map((t) => t.term), bannedLabels: subject.bannedLabels, maxChars: RETEACH_MAX_CHARS }
+  let ask = base
+  let data: import('@/llm/tasks').Reteach | undefined
+  let issues: ReturnType<typeof checkText> = []
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const result = await callLlm(session, 'reteach', kpId, ask, ReteachSchema)
+    data = result.data!
+    issues = checkText(data.text, opts)
+    if (issues.length === 0) break
+    session.llmCalls.at(-1)!.checkerRejected += 1
+    ask = `${base}\n\n上一版有问题，请重写：\n${describeIssues(issues)}`
+  }
+  if (!data) throw new Error('重讲生成失败')
   const updated: StoredMistake = { ...m, cause: data.cause, wrongStep: data.wrongStep, summary: `${m.code}：${data.cause}` }
   updated.detail = mistakeDetail(updated)
   student.mistakes[mistakeId] = updated
@@ -539,8 +573,8 @@ async function reteach(session: LessonSession, mistakeId: string, changeApproach
     kind: 'reteach',
     text: data.text,
     wrongStep: data.wrongStep,
+    warning: issues.length ? `检查器没通过：${describeIssues(issues)}` : undefined,
   })
-  if (issues.length) push(session, { kind: 'notice', tone: 'info', text: `检查器提示：${describeIssues(issues)}` })
   push(session, { kind: 'confirm' })
 }
 
