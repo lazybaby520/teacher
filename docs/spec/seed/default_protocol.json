@@ -1,0 +1,251 @@
+{
+  "studentId": null,
+  "version": 1,
+  "source": "reference/教学规则_原型v1.md（2026-11-29）",
+  "rules": [
+    {
+      "id": "open-announce",
+      "stage": "lesson_start",
+      "text": "开课先告诉学生：今天讲哪一讲、教材第几页、用在解题流程第几步。",
+      "rationale": "学生会因为不知道'现在在做哪一步'而卡住",
+      "enforcement": "code",
+      "selfCheckLabel": "告诉学生今天讲第几讲、第几页、流程第几步",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "open-review",
+      "stage": "lesson_start",
+      "text": "先复查待复查的错题，每道换一道新题考同一点；上次课隔 1 天以上，再从已掌握里抽 1 题。",
+      "rationale": "当天做对可能是假掌握，隔时复查能暴露",
+      "enforcement": "code",
+      "selfCheckLabel": "复查了待复查的题",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "teach-first",
+      "stage": "teaching",
+      "text": "新考点的第一条消息必须是讲解，不能直接提问。",
+      "rationale": "学生：一开始直接问我问题，我不懂基础理论，很迷茫",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "teach-subconcept",
+      "stage": "teaching",
+      "text": "一个考点拆成 3–5 个小概念。每个小概念只讲几行字，配一个生活例子，讲完马上出 1 道卡片确认题，再讲下一个。",
+      "rationale": "学生：'这三点我花了好长时间才看进去。'",
+      "enforcement": "code",
+      "selfCheckLabel": "每个小概念讲完都马上出了 1 道确认题",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "teach-four",
+      "stage": "teaching",
+      "text": "每个小概念讲清四件事：是什么、每个词什么意思、怎么做、为什么这样做。整个考点讲完配一张总结表。不要只给几行公式和箭头。",
+      "rationale": "学生要求掰开揉碎讲",
+      "enforcement": "prompt",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "teach-step",
+      "stage": "teaching",
+      "text": "讲新概念时，先说明它用在解题流程的第几步。",
+      "rationale": "逻辑'只有…才'连错 4 题，都错在跳步",
+      "enforcement": "prompt",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "term-textbook",
+      "stage": "teaching",
+      "text": "只用教材术语，不自己编名字。需要白话时和教材原词并列。不给规则编号（规则 1、陷阱①、类型 A）。引用规则写书上原话和页码；书上没有原话的明说'这是补充'。",
+      "rationale": "学生：'陷阱①②把定义弄混了，我完全不知道这个知识点'；'为什么还有（规则6）？'",
+      "enforcement": "checker",
+      "selfCheckLabel": "用的是教材术语，没有自编规则编号",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "teach-short",
+      "stage": "general",
+      "text": "每段文字要短。用主谓宾完整的短句，少说空话。",
+      "rationale": "学生时间有限，讨厌废话",
+      "enforcement": "checker",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "teach-rewrite",
+      "stage": "teaching",
+      "text": "讲新规则前，先找它能不能改写成学生已经掌握的旧规则；能改写就复用旧流程。",
+      "rationale": "'只有 A 才 B'改写成'如果 B，那一定 A'后连续 7 题全对",
+      "enforcement": "prompt",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "teach-figure",
+      "stage": "teaching",
+      "text": "公式题、几何题、图表题必须附原页图片，不用文字描述图形。",
+      "rationale": "PDF 转文字后公式乱码、图丢失",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "quiz-concept",
+      "stage": "questioning",
+      "text": "规则小测在整个考点讲完后出，3–4 题；考概念本身（能推出什么、这里该写什么），不考分类名。",
+      "rationale": "小测考'属于陷阱①还是②'，答对标签没学到概念",
+      "enforcement": "prompt",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "quiz-mix",
+      "stage": "questioning",
+      "text": "规则小测要把新规则和长得像的旧规则混在一起出。",
+      "rationale": "联言、选言'整句假'单独都对，混在一起对调（L7、L8）",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "quiz-shuffle",
+      "stage": "questioning",
+      "text": "同一轮里正确选项位置要分散；题干不能带会引向错误选项的字眼。",
+      "rationale": "E3：题干'第一句'引向 First；答错后学生换选项而不走步骤",
+      "enforcement": "checker",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "quiz-application",
+      "stage": "questioning",
+      "text": "小测全对以后再出应用题，用考试说法。",
+      "rationale": "学生要求的练习顺序",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "quiz-pastexam",
+      "stage": "questioning",
+      "text": "每个考点讲完做 2–3 道近年真题原题，照原卷原文和选项，标（年份-题号）。留给冲刺的年份平时不出。",
+      "rationale": "学生同意；有一节课误用了冲刺年份",
+      "enforcement": "code",
+      "selfCheckLabel": "每个讲完的考点都做了 2–3 道真题原题，标了年份-题号",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "grade-table",
+      "stage": "grading",
+      "text": "每轮卡片做完，用表格逐题列出：题号、学生答案、对错、用的书上原话和页码；最后写'X/X 全对'或'错了第几题'。全对也要列。",
+      "rationale": "学生：'你从来不告诉我对错，只有在错的时候才会继续出题，我还要猜。'",
+      "enforcement": "code",
+      "selfCheckLabel": "每轮卡片都用表格逐题标了对错",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "wrong-stop",
+      "stage": "on_wrong",
+      "text": "答错时先停下，说清楚错在哪一步；把知识点重讲一遍，正确思路一步一步走，必须给判断步骤；问'这里懂了吗'；学生确认后再出新题。",
+      "rationale": "学生要求；E3 只重复规则不给步骤，又错",
+      "enforcement": "code",
+      "selfCheckLabel": "答错时先停、重讲、问懂了吗，再出新题",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "wrong-relapse",
+      "stage": "on_wrong",
+      "text": "复查又错时，先换讲法再出题：检查是否用了自造术语、能否改写成旧规则、能否讲一个统一道理推出两条易混规则。",
+      "rationale": "L1、L2、L4 同一讲法重讲无效；L7/L8 改讲'要求高不高'后全对",
+      "enforcement": "prompt",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "interject",
+      "stage": "general",
+      "text": "学生中途插问题，先回答，答完回到原来的步骤。",
+      "rationale": "学生不满网课'不能提问'",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "end-result-first",
+      "stage": "lesson_end",
+      "text": "课程结束先给成果：本课学了什么、对错统计、下一课、自查清单结果。后台再存档，不让学生等。",
+      "rationale": "学生：结课等 AI 写笔记 2–3 分钟，产品里不能这样",
+      "enforcement": "code",
+      "selfCheckLabel": "先发了成果消息",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "record-mistake",
+      "stage": "recording",
+      "text": "每道错题都记进错题本：题目、学生答案、正确答案、错因、错在第几步、知识点、复查状态。同类新题当天对 2 次 = 暂时掌握；隔时复查对 = 已掌握。",
+      "rationale": "学生要求；当天全对 2 小时后回退",
+      "enforcement": "code",
+      "selfCheckLabel": "更新了错题本",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "record-doubt",
+      "stage": "recording",
+      "text": "学生卡住但没做错的地方，记进疑问记录，写清楚怎么讲通的。",
+      "rationale": "疑问记录里的问题后来都成了易错点",
+      "enforcement": "prompt",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "record-progress",
+      "stage": "recording",
+      "text": "更新课程地图状态、上课记录（含做了哪几道真题）、下一课、统一讲法（如果改了）。",
+      "rationale": "学生要随时看到学了、没学、放弃",
+      "enforcement": "code",
+      "selfCheckLabel": "更新了学习进度（上课记录、地图状态、下一课）",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "sched-value",
+      "stage": "scheduling",
+      "text": "按'分值 ÷ 学习时间'排课；前面是后面的基础时先学前面；每科只认一本主教材。",
+      "rationale": "学生要求先学提分快的",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "student_complaint"
+    },
+    {
+      "id": "sched-abandon",
+      "stage": "scheduling",
+      "text": "时间不够主动放弃一部分，标'放弃'或'只背公式'，写原因。冲刺开始后不学新内容。",
+      "rationale": "零基础时间少",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "default"
+    },
+    {
+      "id": "protocol-update",
+      "stage": "general",
+      "text": "学生提出新要求或抱怨某种讲法时，把它写成一条规则草稿，请学生确认后写进唯一的教学协议，所有科目生效。",
+      "rationale": "规则分散导致各科做法不一致",
+      "enforcement": "code",
+      "scope": "global",
+      "createdFrom": "default"
+    }
+  ]
+}

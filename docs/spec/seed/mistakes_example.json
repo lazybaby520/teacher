@@ -1,0 +1,160 @@
+{
+  "note": "原型错题本真实记录，转成 04_数据模型 的 Mistake 结构。可直接当测试用例。",
+  "mistakes": [
+    {
+      "code": "L1",
+      "subject": "逻辑",
+      "knowledgePoint": "logic-12",
+      "question": "'只有买了票，才能进场。'已知买了票，能推出'进场了'吗？",
+      "studentAnswer": "（用自编标签作答）陷阱②",
+      "correctAnswer": "推不出。改写：如果进场了，那一定买了票；'买了票'是肯后",
+      "wrongStep": 1,
+      "causeType": "step_skipped",
+      "cause": "按原句顺序推，没先改写",
+      "history": [
+        {
+          "date": "11/25",
+          "event": "答错"
+        },
+        {
+          "date": "11/25",
+          "event": "讲两步流程后同类对 2 次"
+        },
+        {
+          "date": "11/25",
+          "event": "约 2 小时后复查又错 → relapsed（根因：自编标签'陷阱①②'造成假掌握）"
+        },
+        {
+          "date": "11/25",
+          "event": "换讲法：改写成如果句 + 教材术语，同类对 2 次"
+        },
+        {
+          "date": "11/29",
+          "event": "隔 4 天复查对 → mastered"
+        }
+      ],
+      "status": "mastered"
+    },
+    {
+      "code": "L7",
+      "subject": "逻辑",
+      "knowledgePoint": "logic-08",
+      "question": "已知'小王既会开车，又会游泳'是假的。能推出什么？",
+      "studentAnswer": "既不会开车，也不会游泳",
+      "correctAnswer": "至少有一样不会，不确定哪样（P21 假则至少一假，谁假不知）",
+      "wrongStep": 2,
+      "causeType": "confused_rules",
+      "cause": "和 L8 对调：联言、选言'整句假'规则混用。单独考都对，混排时错",
+      "history": [
+        {
+          "date": "11/29",
+          "event": "规则小测混排时答错"
+        },
+        {
+          "date": "11/29",
+          "event": "重讲'要求高不高'，打乱顺序 4 题全对 → tentative"
+        }
+      ],
+      "status": "tentative"
+    },
+    {
+      "code": "L8",
+      "subject": "逻辑",
+      "knowledgePoint": "logic-09",
+      "question": "已知'小王或者会开车，或者会游泳'是假的。能推出什么？",
+      "studentAnswer": "至少有一样不会，不确定哪样",
+      "correctAnswer": "既不会开车，也不会游泳（P24 假则全假）",
+      "wrongStep": 2,
+      "causeType": "confused_rules",
+      "cause": "和 L7 对调",
+      "history": [
+        {
+          "date": "11/29",
+          "event": "规则小测混排时答错"
+        },
+        {
+          "date": "11/29",
+          "event": "重讲后同类对 2 次 → tentative"
+        }
+      ],
+      "status": "tentative"
+    },
+    {
+      "code": "M1",
+      "subject": "数学",
+      "knowledgePoint": "math-8-pure-ratio",
+      "question": "果汁 : 水 = 2 : 3，果汁占总量的多少？",
+      "studentAnswer": "60%",
+      "correctAnswer": "40%",
+      "wrongStep": 2,
+      "causeType": "wrong_object",
+      "cause": "分子用了水的份数，没对准'问谁就用谁的份数'",
+      "status": "mastered"
+    },
+    {
+      "code": "M2",
+      "subject": "数学",
+      "knowledgePoint": "math-8-multi-ratio",
+      "question": "甲 2.4 份、乙 3 份、丙 1 份。640 万元按比例分，丙拿多少？",
+      "studentAnswer": "自由输入'3。63万'（按 64 万批改）",
+      "correctAnswer": "100 万（640 × 1 ÷ 6.4）",
+      "wrongStep": 2,
+      "causeType": "calc",
+      "cause": "分母用了 10，没先加出总份数 6.4",
+      "status": "tentative",
+      "note": "自由输入和选项对不上，见 10_原型踩坑清单 B8"
+    },
+    {
+      "code": "E1",
+      "subject": "英语",
+      "knowledgePoint": "eng-letter-1",
+      "question": "2022 小作文：Write an email to international students… 称呼写什么？",
+      "studentAnswer": "Dear Jack,",
+      "correctAnswer": "Dear international students,",
+      "wrongStep": 1,
+      "causeType": "wrong_object",
+      "cause": "没回题目圈'写给谁'，凭印象选常见名字",
+      "status": "mastered"
+    },
+    {
+      "code": "E3",
+      "subject": "英语",
+      "knowledgePoint": "eng-letter-3-body",
+      "question": "中间段写任务 2 的第一句：'___, please bring a bottle of water.'",
+      "studentAnswer": "First",
+      "correctAnswer": "In addition",
+      "wrongStep": 1,
+      "causeType": "misleading_stem",
+      "cause": "题干'第一句'把学生引向 First；第一次重讲只给规则不给判断步骤，又错 1 题",
+      "history": [
+        {
+          "date": "11/29",
+          "event": "答错"
+        },
+        {
+          "date": "11/29",
+          "event": "重讲规则后又错 1 题（换选项而不走步骤）"
+        },
+        {
+          "date": "11/29",
+          "event": "讲'选词 3 步'+ 打乱正确答案顺序，3/3 → tentative"
+        }
+      ],
+      "status": "tentative"
+    }
+  ],
+  "doubts": [
+    {
+      "date": "11/25",
+      "subject": "逻辑",
+      "question": "陷阱①、陷阱②是考试里的名词，还是老师编的？",
+      "resolution": "承认是编的，改用教材口诀'肯前必肯后，否后必否前；否前、肯后无必然结果'"
+    },
+    {
+      "date": "11/29",
+      "subject": "数学",
+      "question": "老师批改时写'规则 6'，书上为什么没有？",
+      "resolution": "编号是自编的，改成书上原话 + 页码对照表"
+    }
+  ]
+}

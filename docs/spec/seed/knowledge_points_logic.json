@@ -1,0 +1,224 @@
+{
+  "subject": "逻辑",
+  "mainTextbook": "《2027 逻辑速成 50 讲》",
+  "note": "原型真实考点。书上原话来自教材，生活例子和'要求高不高'是老师补充并验证有效的讲法。",
+  "terms": [
+    {
+      "term": "肯前",
+      "plainExplanation": "'如果'后面那件事发生了 → 能推出后面那件事一定发生",
+      "source": "逻辑公式 P2"
+    },
+    {
+      "term": "否后",
+      "plainExplanation": "'那一定/就'后面那件事没发生 → 能推出前面那件事一定没发生",
+      "source": "逻辑公式 P2"
+    },
+    {
+      "term": "否前",
+      "plainExplanation": "'如果'后面那件事没发生 → 推不出",
+      "source": "逻辑公式 P2"
+    },
+    {
+      "term": "肯后",
+      "plainExplanation": "'那一定/就'后面那件事发生了 → 推不出",
+      "source": "逻辑公式 P2"
+    },
+    {
+      "term": "肢判断",
+      "plainExplanation": "复合句里的每一半",
+      "source": "速成 P20"
+    },
+    {
+      "term": "干判断",
+      "plainExplanation": "整句",
+      "source": "速成 P20"
+    }
+  ],
+  "bannedLabels": [
+    "陷阱①",
+    "陷阱②",
+    "规则①",
+    "规则②",
+    "规则 1-7（数学）"
+  ],
+  "knowledgePoints": [
+    {
+      "id": "logic-12",
+      "code": "第 12 讲",
+      "title": "假言判断",
+      "pages": "P29–39",
+      "scoreWeight": "考得最多，复合判断、分组题的基础",
+      "solveSteps": [
+        {
+          "order": 1,
+          "name": "改写成'如果'句",
+          "description": "只有 A，才 B → 如果 B，那一定 A；除非 A，否则 B → 如果不 A，就 B"
+        },
+        {
+          "order": 2,
+          "name": "判断肯前/否后/否前/肯后",
+          "description": "肯前、否后能推；否前、肯后推不出"
+        }
+      ],
+      "subConcepts": [
+        {
+          "order": 1,
+          "title": "如果 A，就 B"
+        },
+        {
+          "order": 2,
+          "title": "只有 A，才 B（改写）"
+        },
+        {
+          "order": 3,
+          "title": "除非 A，否则 B（改写）"
+        },
+        {
+          "order": 4,
+          "title": "意思相同 = 原句或逆否"
+        },
+        {
+          "order": 5,
+          "title": "接力推（串联）"
+        },
+        {
+          "order": 6,
+          "title": "矛盾命题：A 且 非B"
+        }
+      ],
+      "textbookRules": [
+        {
+          "quote": "肯前必肯后，否后必否前；否前、肯后无必然结果",
+          "page": "逻辑公式 P2",
+          "isSupplement": false
+        },
+        {
+          "quote": "只有 A，才 B 改写成：如果 B，那一定 A",
+          "page": "—",
+          "isSupplement": true
+        }
+      ],
+      "confusableWith": [],
+      "rewriteTo": null
+    },
+    {
+      "id": "logic-08",
+      "code": "第 08 讲",
+      "title": "联言判断（P 并且 Q）",
+      "pages": "P20–21",
+      "solveSteps": [
+        {
+          "order": 1,
+          "name": "认出句子类型",
+          "description": "看标志词"
+        },
+        {
+          "order": 2,
+          "name": "用联言规则推",
+          "description": "肢→干 或 干→肢"
+        }
+      ],
+      "subConcepts": [
+        {
+          "order": 1,
+          "title": "是什么 + 标志词（含'虽然…但是'、逗号）"
+        },
+        {
+          "order": 2,
+          "title": "肢→干：全真方真，一假则假"
+        },
+        {
+          "order": 3,
+          "title": "只知道一半"
+        },
+        {
+          "order": 4,
+          "title": "干→肢：真则全真，假则至少一假，谁假不知"
+        }
+      ],
+      "textbookRules": [
+        {
+          "quote": "全真方真，一假则假，其余不确定",
+          "page": "P21",
+          "isSupplement": false
+        },
+        {
+          "quote": "真则全真，假则至少一假，谁假不知",
+          "page": "P21",
+          "isSupplement": false
+        }
+      ],
+      "confusableWith": [
+        "logic-09",
+        "logic-10"
+      ]
+    },
+    {
+      "id": "logic-09",
+      "code": "第 09 讲",
+      "title": "相容选言判断（或者 P 或者 Q）",
+      "pages": "P22–25",
+      "solveSteps": [
+        {
+          "order": 1,
+          "name": "认出句子类型",
+          "description": "看标志词"
+        },
+        {
+          "order": 2,
+          "name": "用相容选言规则推",
+          "description": "肢→干、干→肢、否定必肯定"
+        }
+      ],
+      "subConcepts": [
+        {
+          "order": 1,
+          "title": "是什么 + 标志词（'不是…就是…'、'至少有一个'）",
+          "example": "朋友说'我今晚或者吃火锅，或者吃烧烤'"
+        },
+        {
+          "order": 2,
+          "title": "肢→干：全假方假，一真则真"
+        },
+        {
+          "order": 3,
+          "title": "干→肢：假则全假，真则至少一真，谁真不知"
+        },
+        {
+          "order": 4,
+          "title": "复合推理：否定必肯定，肯定不确定"
+        }
+      ],
+      "textbookRules": [
+        {
+          "quote": "全假方假，一真则真，其余不确定",
+          "page": "P24",
+          "isSupplement": false
+        },
+        {
+          "quote": "假则全假，真则至少一真，谁真不知",
+          "page": "P24",
+          "isSupplement": false
+        },
+        {
+          "quote": "否定必肯定，肯定不确定",
+          "page": "P25",
+          "isSupplement": false
+        },
+        {
+          "quote": "要求高不高：联言要求两件都做到，假了只知道至少一件没做到；选言一件就够，假了说明两件都没做到",
+          "page": "—",
+          "isSupplement": true
+        }
+      ],
+      "confusableWith": [
+        "logic-08",
+        "logic-10"
+      ],
+      "pastExamsUsed": [
+        "2018-38",
+        "2018-50"
+      ]
+    }
+  ]
+}

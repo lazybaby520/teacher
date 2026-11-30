@@ -1,0 +1,129 @@
+{
+  "note": "原型 11/29 的课程地图节选和顺序调整记录。状态枚举见 04_数据模型 MapStatus。",
+  "subjects": [
+    {
+      "name": "逻辑",
+      "totalScore": 60,
+      "mainTextbook": "《逻辑速成 50 讲》",
+      "entries": [
+        {
+          "code": "01–07",
+          "title": "简单判断",
+          "pages": "P5–19",
+          "status": "not_started",
+          "plannedDate": "第 14 讲之后"
+        },
+        {
+          "code": "08",
+          "title": "联言判断",
+          "pages": "P20–21",
+          "status": "mastered",
+          "plannedDate": "11/29"
+        },
+        {
+          "code": "09",
+          "title": "相容选言",
+          "pages": "P22–25",
+          "status": "tentative",
+          "plannedDate": "11/29"
+        },
+        {
+          "code": "10",
+          "title": "不相容选言",
+          "pages": "P26–27",
+          "status": "not_started",
+          "plannedDate": "下一课"
+        },
+        {
+          "code": "12",
+          "title": "假言判断（重点）",
+          "pages": "P29–39",
+          "status": "mastered",
+          "plannedDate": "11/25–11/29"
+        }
+      ]
+    },
+    {
+      "name": "数学",
+      "totalScore": 75,
+      "mainTextbook": "《数学逆袭必背考点》（扫描版，书页 = PDF 页 − 2）",
+      "entries": [
+        {
+          "code": "条充",
+          "title": "条件充分性判断（10 题 30 分）",
+          "status": "not_started",
+          "plannedDate": "考点 9–10 之后",
+          "note": "原型里 4 天没排上，见踩坑 B16"
+        },
+        {
+          "code": "考点 8",
+          "title": "比与比例",
+          "pages": "P14–16",
+          "status": "mastered"
+        },
+        {
+          "code": "考点 34、36、37",
+          "title": "对称、圆与圆、几何意义",
+          "status": "formula_only",
+          "abandonReason": "零基础时间少，每年题量少"
+        },
+        {
+          "code": "考点 23–25",
+          "title": "数列",
+          "status": "formula_only",
+          "abandonReason": "每年约 1–2 题"
+        }
+      ]
+    },
+    {
+      "name": "英语二",
+      "totalScore": 100,
+      "mainTextbook": "英语二真题 2017–2026",
+      "entries": [
+        {
+          "code": "第 47 题",
+          "title": "小作文",
+          "status": "partial"
+        },
+        {
+          "code": "完形",
+          "title": "完形填空",
+          "status": "formula_only",
+          "abandonReason": "10 分，只学技巧不精做"
+        }
+      ]
+    }
+  ],
+  "orderChanges": [
+    {
+      "date": "11/25",
+      "change": "逻辑先讲第 12 讲假言，第 01–07 讲推后",
+      "reason": "假言是复合判断、分组题的基础，考得最多"
+    },
+    {
+      "date": "11/29",
+      "change": "所有科目计划日期顺延约 3 天",
+      "reason": "学生 11/26–11/28 休息"
+    },
+    {
+      "date": "11/29",
+      "change": "数学解析几何考点 33、35 从'只背公式'改为正常学",
+      "reason": "核对 2026 真题约 4 题 12 分，全放弃代价太大"
+    },
+    {
+      "date": "11/29",
+      "change": "英语小作文只讲介绍、建议、邀请 3 种任务的句子",
+      "reason": "10 年 20 个任务里这 3 种占 14 次"
+    }
+  ],
+  "pastExamReserve": {
+    "管综": {
+      "practice": "2017–2021",
+      "sprint": "2022–2026"
+    },
+    "英语二": {
+      "practice": "2017–2021、2026",
+      "sprint": "2022–2025"
+    }
+  }
+}
